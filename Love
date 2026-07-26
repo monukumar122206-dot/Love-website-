@@ -1,0 +1,767 @@
+[26/07, 14:04] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: love-website/
+│── index.html
+│── style.css
+│── script.js
+│── assets/
+│   ├── bg.mp3
+│   ├── rain.mp3
+│   ├── heart.png
+│   ├── rose.png
+│   ├── gift.png
+│   ├── couple-bg.jpg
+│── README.md
+[26/07, 14:05] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul ❤️ Chetna</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div id="rain"></div>
+<div id="hearts"></div>
+<div id="roses"></div>
+<div id="lightning"></div>
+
+<section id="loading">
+
+<h1 class="loading-text">
+Someone has sent you a Surprise ❤️
+</h1>
+
+<p class="loading-sub">
+Please wait...
+</p>
+
+<div class="loader"></div>
+
+</section>
+
+<section id="gift" class="hidden">
+
+<img src="assets/gift.png" class="gift-box">
+
+<h2>
+A Special Gift For You 🎁
+</h2>
+
+<button id="openBtn">
+Open My Heart ❤️
+</button>
+
+</section>
+
+<section id="main" class="hidden">
+
+<h1 class="title">
+Rahul Saini ❤️ Chetna Saini
+</h1>
+
+<h2 id="typing"></h2>
+
+<p class="quote">
+
+Every heartbeat of mine whispers your name.
+
+You are my today,
+
+my tomorrow,
+
+and forever.
+
+</p>
+
+<button id="letterBtn">
+Read Love Letter 💌
+</button>
+
+</section>
+
+<section id="letter" class="hidden">
+
+<div class="letter-box">
+
+<h2>
+Dear Chetna ❤️
+</h2>
+
+<p id="letterText"></p>
+
+<button id="nextBtn">
+Next ❤️
+</button>
+
+</div>
+
+</section>
+
+<section id="proposal" class="hidden">
+
+<h1>
+Will You Stay With Me Forever?
+</h1>
+
+<button id="yesBtn">
+YES ❤️
+</button>
+
+</section>
+
+<section id="ending" class="hidden">
+
+<h1>
+Forever Yours ❤️
+</h1>
+
+<h2>
+Rahul Saini
+</h2>
+
+<div id="fireworks"></div>
+
+</section>
+
+<audio id="bgMusic" loop>
+<source src="assets/bg.mp3" type="audio/mp3">
+</audio>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+[26/07, 14:06] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: /* --------------------
+   GLOBAL
+-------------------- */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:'Poppins',sans-serif;
+
+background:#000;
+
+overflow:hidden;
+
+color:#fff;
+
+height:100vh;
+
+width:100%;
+
+}
+
+/* --------------------
+BACKGROUND
+-------------------- */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:url("assets/couple-bg.jpg");
+
+background-size:cover;
+
+background-position:center;
+
+filter:brightness(.28);
+
+z-index:-5;
+
+}
+
+/* --------------------
+RAIN LAYER
+-------------------- */
+
+#rain{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:-2;
+
+}
+
+/* --------------------
+HEARTS
+-------------------- */
+
+#hearts{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:2;
+
+}
+
+/* --------------------
+ROSE PETALS
+-------------------- */
+
+#roses{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:3;
+
+}
+
+/* --------------------
+LIGHTNING
+-------------------- */
+
+#lightning{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:#fff;
+
+opacity:0;
+
+pointer-events:none;
+
+z-index:50;
+
+}
+
+/* --------------------
+LOADING SCREEN
+-------------------- */
+
+#loading{
+
+position:absolute;
+
+width:100%;
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.loading-text{
+
+font-size:38px;
+
+font-family:'Great Vibes',cursive;
+
+color:#ff5fa2;
+
+text-shadow:
+
+0 0 10px #ff4d94,
+
+0 0 30px #ff0066;
+
+}
+
+.loading-sub{
+
+margin-top:15px;
+
+font-size:18px;
+
+opacity:.8;
+
+}
+
+.loader{
+
+margin-top:40px;
+
+width:80px;
+
+height:80px;
+
+border-radius:50%;
+
+border:6px solid rgba(255,255,255,.2);
+
+border-top:6px solid hotpink;
+
+animation:spin 1s linear infinite;
+
+}
+
+/* --------------------
+GIFT SCREEN
+-------------------- */
+
+#gift{
+
+position:absolute;
+
+width:100%;
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+}
+
+.gift-box{
+
+width:220px;
+
+animation:gift 2s infinite;
+
+}
+
+#gift h2{
+
+margin-top:30px;
+
+font-size:34px;
+
+color:#ffd6e7;
+
+}
+
+button{
+
+margin-top:30px;
+
+padding:15px 40px;
+
+border:none;
+
+border-radius:50px;
+
+background:#ff2f78;
+
+color:white;
+
+font
+[26/07, 14:06] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: /*=============================
+ REALISTIC RAIN
+=============================*/
+
+.rain-drop{
+
+position:absolute;
+
+width:2px;
+
+height:90px;
+
+background:linear-gradient(
+transparent,
+rgba(255,255,255,.8));
+
+animation:rainFall linear infinite;
+
+opacity:.7;
+
+}
+
+@keyframes rainFall{
+
+0%{
+
+transform:translateY(-120px);
+
+opacity:0;
+
+}
+
+15%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(110vh);
+
+opacity:0;
+
+}
+
+}
+
+/*=============================
+ FLOATING HEARTS
+=============================*/
+
+.heart{
+
+position:absolute;
+
+color:#ff2d75;
+
+font-size:25px;
+
+animation:heartFloat linear infinite;
+
+text-shadow:0 0 15px hotpink;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(100vh) scale(.5);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+[26/07, 14:06] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: /*==========================
+ LOVE WEBSITE SCRIPT
+===========================*/
+
+const loading = document.getElementById("loading");
+const gift = document.getElementById("gift");
+const main = document.getElementById("main");
+const letter = document.getElementById("letter");
+const proposal = document.getElementById("proposal");
+const ending = document.getElementById("ending");
+
+const openBtn = document.getElementById("openBtn");
+const letterBtn = document.getElementById("letterBtn");
+const nextBtn = document.getElementById("nextBtn");
+const yesBtn = document.getElementById("yesBtn");
+
+const typing = document.getElementById("typing");
+const letterText = document.getElementById("letterText");
+const music = document.getElementById("bgMusic");
+
+/*==========================
+ LOADING
+===========================*/
+
+setTimeout(() => {
+
+loading.classList.add("hidden");
+
+gift.classList.remove("hidden");
+
+},4000);
+
+
+/*==========================
+ GIFT OPEN
+===========================*/
+
+openBtn.onclick=()=>{
+
+gift.classList.add("hidden");
+
+main.classList.remove("hidden");
+
+music.play();
+
+typingEffect();
+
+}
+
+
+/*==========================
+ TYPING TITLE
+===========================*/
+
+const text="I Love You Chetna ❤️";
+
+let i=0;
+
+function typingEffect(){
+
+typing.innerHTML="";
+
+let timer=setInterval(()=>{
+
+typing.innerHTML+=text.charAt(i);
+
+i++;
+
+if(i>=text.length){
+
+clearInterval(timer);
+
+}
+
+},120);
+
+}
+
+
+/*==========================
+ LETTER
+===========================*/
+
+letterBtn.onclick=()=>{
+
+main.classList.add("hidden");
+
+letter.classList.remove("hidden");
+
+typeLetter();
+
+}
+
+
+const loveMessage=
+
+`Dear Chetna ❤️
+
+Every heartbeat of
+[26/07, 14:06] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: /*==========================
+ 3D GIFT OPEN ANIMATION
+===========================*/
+
+openBtn.addEventListener("click",()=>{
+
+const box=document.querySelector(".gift-box");
+
+box.style.transition="1.2s";
+
+box.style.transform="scale(1.3) rotateY(720deg)";
+
+box.style.opacity="0";
+
+});
+
+
+/*==========================
+ HEART EXPLOSION
+===========================*/
+
+function heartExplosion(){
+
+for(let i=0;i<80;i++){
+
+const h=document.createElement("div");
+
+h.innerHTML="❤️";
+
+h.className="heart";
+
+h.style.left="50vw";
+
+h.style.top="50vh";
+
+h.style.position="fixed";
+
+h.style.fontSize=(20+Math.random()*25)+"px";
+
+h.style.transform=
+`translate(${(Math.random()-0.5)*700}px,
+${(Math.random()-0.5)*700}px)`;
+
+document.body.appendChild(h);
+
+setTimeout(()=>{
+
+h.remove();
+
+},3000);
+
+}
+
+}
+
+
+/*==========================
+ FOG EFFECT
+===========================*/
+
+const fog=document.createElement("div");
+
+fog.style.position="fixed";
+
+fog.style.left="0";
+
+fog.style.top="0";
+
+fog.style.width="100%";
+
+fog.style.height="100%";
+
+fog.style.pointerEvents="none";
+
+fog.style.background=
+"radial-gradient(circle at center,rgba(255,255,255,.06),transparent 70%)";
+
+fog.style.animation="fogMove 18s linear infinite";
+
+document.body.appendChild(fog);
+
+
+/*==========================
+ RAIN SOUND
+===========================*/
+
+const rainAudio=new Audio("assets/rain.mp3");
+
+rainAudio.loop=true;
+
+rainAudio.volume=.25;
+
+openBtn.addEventListener("click",()=>{
+
+rainAudio.play();
+
+});
+
+
+/*==========================
+ THUNDER SOUND
+===========================*/
+
+const thunder=new Audio("assets/thunder.mp3");
+[26/07, 14:07] ᴠɪɴᴀʏᴀᴋ ᴋᴜᴍᴀʀ ꜱᴀɪɴɪ: /*====================================
+ PART 7 - FINAL PREMIUM FEATURES
+=====================================*/
+
+/* Romantic Welcome */
+window.addEventListener("load", () => {
+  setTimeout(() => {
+    document.body.classList.add("loaded");
+  }, 1000);
+});
+
+/* Love Timer */
+const startDate = new Date("2026-07-26");
+
+function updateLoveTimer() {
+  const now = new Date();
+  const diff = now - startDate;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+
+  let timer = document.getElementById("loveTimer");
+
+  if (!timer) {
+    timer = document.createElement("div");
+    timer.id = "loveTimer";
+
+    timer.style.position = "fixed";
+    timer.style.top = "15px";
+    timer.style.right = "15px";
+    timer.style.padding = "12px 20px";
+    timer.style.borderRadius = "20px";
+    timer.style.background = "rgba(255,255,255,.12)";
+    timer.style.backdropFilter = "blur(10px)";
+    timer.style.color = "white";
+    timer.style.fontSize = "15px";
+
+    document.body.appendChild(timer);
+  }
+
+  timer.innerHTML =
+    "❤️ Together Forever<br>" +
+    days +
+    " Days";
+}
+
+setInterval(updateLoveTimer,1000);
+
+
+/* Floating Sparkles */
+
+function sparkle(){
+
+const s=document.createElement("div");
+
+s.innerHTML="✨";
+
+s.style.position="fixed";
+
+s.style.left=Math.random()*100+"vw";
+
+s.style.top=Math.random()*100+"vh";
+
+s.style.fontSize=(12+Math.random()*18)+"px";
+
+s.style.animation="heartFloat 6s linear";
+
+document.body.appendChild(s);
+
+set
